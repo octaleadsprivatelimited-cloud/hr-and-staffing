@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Send, CheckCircle, AlertCircle } from 'lucide-react'
 
-const ContactForm = () => {
+const ContactForm = ({ size = 'normal' }) => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -12,6 +12,8 @@ const ContactForm = () => {
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState(null) // 'success', 'error', null
+
+  const isCompact = size === 'compact'
 
   const services = [
     'General Inquiry',
@@ -71,18 +73,15 @@ const ContactForm = () => {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
-      className="bg-white rounded-lg shadow-xl p-6 md:p-8"
+      className={`bg-white rounded-lg shadow-xl ${isCompact ? 'p-4' : 'p-6 md:p-8'}`}
     >
-      <div className="text-center mb-6">
-        <h3 className="text-2xl font-bold text-secondary-900 mb-2">Get In Touch</h3>
-        <p className="text-secondary-600">Ready to find your next opportunity or hire top talent?</p>
-      </div>
+      <div className="text-center mb-6"></div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className={`grid grid-cols-1 md:grid-cols-2 ${isCompact ? 'gap-3' : 'gap-4'}`}>
           <div>
-            <label htmlFor="name" className="block text-sm font-medium text-secondary-700 mb-1">
-              Full Name *
+            <label htmlFor="name" className={`block ${isCompact ? 'text-xs' : 'text-sm'} font-medium text-secondary-700 mb-1`}>
+              Name *
             </label>
             <input
               type="text"
@@ -91,12 +90,12 @@ const ContactForm = () => {
               value={formData.name}
               onChange={handleChange}
               required
-              className="w-full px-3 py-2 border border-secondary-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-              placeholder="Your full name"
+              className={`w-full ${isCompact ? 'px-2 py-2 text-sm' : 'px-3 py-2'} border border-secondary-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent`}
+              placeholder="Your name"
             />
           </div>
           <div>
-            <label htmlFor="email" className="block text-sm font-medium text-secondary-700 mb-1">
+            <label htmlFor="email" className={`block ${isCompact ? 'text-xs' : 'text-sm'} font-medium text-secondary-700 mb-1`}>
               Email Address *
             </label>
             <input
@@ -106,15 +105,15 @@ const ContactForm = () => {
               value={formData.email}
               onChange={handleChange}
               required
-              className="w-full px-3 py-2 border border-secondary-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+              className={`w-full ${isCompact ? 'px-2 py-2 text-sm' : 'px-3 py-2'} border border-secondary-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent`}
               placeholder="your.email@example.com"
             />
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className={`grid grid-cols-1 md:grid-cols-2 ${isCompact ? 'gap-3' : 'gap-4'}`}>
           <div>
-            <label htmlFor="phone" className="block text-sm font-medium text-secondary-700 mb-1">
+            <label htmlFor="phone" className={`block ${isCompact ? 'text-xs' : 'text-sm'} font-medium text-secondary-700 mb-1`}>
               Phone Number
             </label>
             <input
@@ -123,12 +122,12 @@ const ContactForm = () => {
               name="phone"
               value={formData.phone}
               onChange={handleChange}
-              className="w-full px-3 py-2 border border-secondary-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+              className={`w-full ${isCompact ? 'px-2 py-2 text-sm' : 'px-3 py-2'} border border-secondary-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent`}
               placeholder="(555) 123-4567"
             />
           </div>
           <div>
-            <label htmlFor="service" className="block text-sm font-medium text-secondary-700 mb-1">
+            <label htmlFor="service" className={`block ${isCompact ? 'text-xs' : 'text-sm'} font-medium text-secondary-700 mb-1`}>
               Service Interest
             </label>
             <select
@@ -136,7 +135,7 @@ const ContactForm = () => {
               name="service"
               value={formData.service}
               onChange={handleChange}
-              className="w-full px-3 py-2 border border-secondary-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+              className={`w-full ${isCompact ? 'px-2 py-2 text-sm' : 'px-3 py-2'} border border-secondary-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent`}
             >
               <option value="">Select a service</option>
               {services.map((service) => (
@@ -149,7 +148,7 @@ const ContactForm = () => {
         </div>
 
         <div>
-          <label htmlFor="message" className="block text-sm font-medium text-secondary-700 mb-1">
+          <label htmlFor="message" className={`block ${isCompact ? 'text-xs' : 'text-sm'} font-medium text-secondary-700 mb-1`}>
             Message *
           </label>
           <textarea
@@ -158,8 +157,8 @@ const ContactForm = () => {
             value={formData.message}
             onChange={handleChange}
             required
-            rows={4}
-            className="w-full px-3 py-2 border border-secondary-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+            rows={isCompact ? 3 : 4}
+            className={`w-full ${isCompact ? 'px-2 py-2 text-sm' : 'px-3 py-2'} border border-secondary-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent`}
             placeholder="Tell us about your requirements..."
           />
         </div>
@@ -190,7 +189,7 @@ const ContactForm = () => {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full bg-primary-600 hover:bg-primary-700 disabled:bg-secondary-400 text-white font-semibold py-3 px-6 rounded-md transition-colors duration-200 flex items-center justify-center space-x-2"
+          className={`w-full bg-primary-600 hover:bg-primary-700 disabled:bg-secondary-400 text-white font-semibold ${isCompact ? 'py-2 px-4 text-sm' : 'py-3 px-6'} rounded-md transition-colors duration-200 flex items-center justify-center space-x-2`}
         >
           {isSubmitting ? (
             <>

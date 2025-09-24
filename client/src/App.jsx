@@ -9,7 +9,6 @@ import Services from './pages/Services'
 import Portfolio from './pages/Portfolio'
 import Blog from './pages/Blog'
 import Contact from './pages/Contact'
-import Pricing from './pages/Pricing'
 import Testimonials from './pages/Testimonials'
 import FAQ from './pages/FAQ'
 import Careers from './pages/Careers'
@@ -39,7 +38,6 @@ function App() {
             <Route path="/portfolio" element={<Portfolio />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/contact" element={<Contact />} />
-            <Route path="/pricing" element={<Pricing />} />
             <Route path="/testimonials" element={<Testimonials />} />
             <Route path="/faq" element={<FAQ />} />
             <Route path="/careers" element={<Careers />} />

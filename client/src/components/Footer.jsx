@@ -53,7 +53,6 @@ const Footer = () => {
         { name: 'Career Advice', href: '/blog/career-advice' },
         { name: 'Industry Insights', href: '/blog/industry-insights' },
         { name: 'FAQ', href: '/faq' },
-        { name: 'Pricing', href: '/pricing' },
         { name: 'Contact Us', href: '/contact' }
       ]
     }

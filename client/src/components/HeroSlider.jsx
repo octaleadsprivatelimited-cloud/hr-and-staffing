@@ -6,6 +6,7 @@ import 'swiper/css'
 import 'swiper/css/navigation'
 import 'swiper/css/pagination'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import ContactForm from './ContactForm'
 
 const HeroSlider = () => {
   const [activeSlide, setActiveSlide] = useState(0)
@@ -15,27 +16,27 @@ const HeroSlider = () => {
       id: 1,
       title: "Find Your Dream Career",
       subtitle: "Connect with top employers and discover exciting opportunities",
-      image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+      image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=2070&auto=format&fit=crop",
       cta: "Explore Jobs"
     },
     {
       id: 2,
       title: "Hire Top Talent",
       subtitle: "Access a pool of qualified professionals for your business needs",
-      image: "https://images.unsplash.com/photo-1556761175-b413da4baf72?ixlib=rb-4.0.3&auto=format&fit=crop&w=2074&q=80",
+      image: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=2074&auto=format&fit=crop",
       cta: "Find Talent"
     },
     {
       id: 3,
       title: "Professional HR Services",
       subtitle: "Comprehensive human resources solutions for growing businesses",
-      image: "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=2126&q=80",
+      image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2126&auto=format&fit=crop",
       cta: "Learn More"
     }
   ]
 
   return (
-    <div className="relative h-[70vh] min-h-[500px] overflow-hidden">
+    <div className="relative lg:h-[70vh] lg:min-h-[500px] h-auto overflow-visible">
       <Swiper
         modules={[Navigation, Pagination, Autoplay]}
         spaceBetween={0}
@@ -67,14 +68,15 @@ const HeroSlider = () => {
               </div>
 
               {/* Content */}
-              <div className="relative h-full flex items-center">
+              <div className="relative lg:h-full flex items-center py-8">
                 <div className="container-max px-4 w-full">
-                  <div className="max-w-2xl text-white">
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div className="max-w-2xl text-white">
                       <motion.h1 
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8 }}
-                        className="text-4xl md:text-6xl font-bold mb-4"
+                        className="text-3xl md:text-5xl font-bold mb-3"
                       >
                         {slide.title}
                       </motion.h1>
@@ -82,7 +84,7 @@ const HeroSlider = () => {
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8, delay: 0.2 }}
-                        className="text-xl md:text-2xl mb-8 text-gray-200"
+                        className="text-lg md:text-2xl mb-6 text-gray-200"
                       >
                         {slide.subtitle}
                       </motion.p>
@@ -91,10 +93,22 @@ const HeroSlider = () => {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8, delay: 0.4 }}
                       >
-                        <button className="bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3 px-8 rounded-lg text-lg transition-colors duration-200">
+                        <button className="bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3 px-6 rounded-lg text-base md:text-lg transition-colors duration-200">
                           {slide.cta}
                         </button>
                       </motion.div>
+                    </div>
+                    <div className="hidden lg:block mt-6 lg:mt-0">
+                      <div className="max-w-md">
+                        <ContactForm />
+                      </div>
+                    </div>
+                    {/* Mobile in-flow form */}
+                    <div className="block lg:hidden mt-6">
+                      <div className="max-w-sm mx-auto">
+                        <ContactForm size="compact" />
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>

@@ -3,7 +3,6 @@ import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { Users, Briefcase, Target, Award, CheckCircle, Star } from 'lucide-react'
 import HeroSlider from '../components/HeroSlider'
-import ContactForm from '../components/ContactForm'
 
 const Home = () => {
   const stats = [
@@ -72,22 +71,7 @@ const Home = () => {
       {/* Hero Section with Slider */}
       <HeroSlider />
 
-      {/* Contact Form Section */}
-      <section className="section-padding bg-secondary-50">
-        <div className="container-max">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-8">
-              <h2 className="text-3xl md:text-4xl font-bold text-secondary-900 mb-4">
-                Ready to Get Started?
-              </h2>
-              <p className="text-xl text-secondary-600">
-                Whether you're looking for talent or opportunities, we're here to help.
-              </p>
-            </div>
-            <ContactForm />
-          </div>
-        </div>
-      </section>
+
 
       {/* Stats Section */}
       <section className="section-padding bg-primary-600">

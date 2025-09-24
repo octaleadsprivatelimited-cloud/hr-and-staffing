@@ -13,7 +13,6 @@ const Header = () => {
     { name: 'Portfolio', href: '/portfolio' },
     { name: 'Blog', href: '/blog' },
     { name: 'Testimonials', href: '/testimonials' },
-    { name: 'Pricing', href: '/pricing' },
     { name: 'FAQ', href: '/faq' },
     { name: 'Careers', href: '/careers' },
     { name: 'Contact', href: '/contact' },
@@ -23,7 +22,7 @@ const Header = () => {
     <>
       {/* Top Bar */}
       <div className="bg-primary-900 text-white py-2 px-4">
-        <div className="container-max flex justify-between items-center text-sm">
+        <div className="container-max flex justify-between items-center text-xs sm:text-sm">
           <div className="flex items-center space-x-4">
             <div className="flex items-center space-x-2">
               <Phone size={16} />
@@ -52,7 +51,7 @@ const Header = () => {
       </div>
 
       {/* Main Navigation */}
-      <nav className="bg-white shadow-lg sticky top-0 z-50">
+      <nav className="bg-white shadow-lg sticky top-0 z-50 relative">
         <div className="container-max">
           <div className="flex justify-between items-center py-4">
             {/* Logo */}
@@ -60,7 +59,7 @@ const Header = () => {
               <div className="w-10 h-10 bg-primary-600 rounded-lg flex items-center justify-center">
                 <span className="text-white font-bold text-xl">H</span>
               </div>
-              <span className="text-xl font-bold text-secondary-900">HR & Staffing</span>
+              <span className="text-lg sm:text-xl font-bold text-secondary-900">HR & Staffing</span>
             </Link>
 
             {/* Desktop Navigation */}
@@ -104,9 +103,9 @@ const Header = () => {
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.3 }}
-              className="lg:hidden bg-white border-t border-secondary-200"
+              className="lg:hidden bg-white border-t border-secondary-200 absolute left-0 right-0 top-full"
             >
-              <div className="container-max py-4">
+              <div className="container-max py-3">
                 <div className="flex flex-col space-y-4">
                   {navigation.map((item, index) => (
                     <motion.div
@@ -118,7 +117,7 @@ const Header = () => {
                       <Link
                         to={item.href}
                         onClick={() => setIsMobileMenuOpen(false)}
-                        className="block py-2 text-secondary-700 hover:text-primary-600 font-medium transition-colors duration-200"
+                        className="block py-1 text-sm text-secondary-700 hover:text-primary-600 font-medium transition-colors duration-200"
                       >
                         {item.name}
                       </Link>
@@ -133,7 +132,7 @@ const Header = () => {
                     <Link
                       to="/contact"
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className="btn-primary w-full text-center block"
+                      className="btn-primary w-full text-center block text-sm py-2"
                     >
                       Get Started
                     </Link>
